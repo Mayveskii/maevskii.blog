@@ -5,7 +5,9 @@ title: Home
 
 <section id="hero" class="hero">
   <div class="hero-content">
-    <img class="hero-avatar" src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="Maevskii Artemii">
+    <div class="hero-avatar-wrap">
+      <img class="hero-avatar" src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="Maevskii Artemii">
+    </div>
     <h1>Maevskii Artemii</h1>
     <div class="hero-subtitle">DevOps / Senior SysAdmin</div>
     <div class="hero-tagline">
