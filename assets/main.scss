@@ -3,35 +3,33 @@
 
 @import "minima";
 
-// Style: GitHub canon (Primer dark) + flavors of the Mayveskii GitHub profile avatar.
+// Style iteration 2: GitHub canon (Primer dark) + Mayveskii profile avatar tones.
 //
-// Tone migration source: github.com/Mayveskii profile avatar (the "1337" graphic):
-//   glyph turquoise  #59ecfc  -> primary accent (turquoise advantage), all glows rebuilt on it
-//   sky blue         #5ad3fc  -> light tint (hero wash top)
-//   mid blue         #1587f1  -> secondary accent (hover, gradients, timeline)
-//   deep blue        #1c6bca  -> deep accent (flagship card, curve bottom)
-//   lavender         #acc8ec  -> reserved, light text tint
+// Palette source (profile avatar "1337"):
+//   turquoise #59ecfc  -> primary accent + glows (advantage)
+//   sky       #5ad3fc  -> light tint
+//   blue      #1587f1  -> secondary accent
+//   deep      #1c6bca  -> deep accent
+//   lavender  #acc8ec  -> light text tint
+// GitHub neutrals: canvas #0d1117, surface #161b22, border #30363d,
+// fg #e6edf3, fg-muted #8b949e (bumped from #7d8590 for contrast).
 //
-// GitHub canon neutrals (kept):
-//   background #0a0a12 (cosmos)   -> #0d1117 (GitHub canvas)
-//   panels rgba(20,20,35) + blur  -> #161b22 (GitHub surface, flat)
-//   borders cyan-tinted           -> #30363d (GitHub border); turquoise only on accents
-//   text #e2e8f0 / muted #94a3b8  -> #e6edf3 / #7d8590 (GitHub fg / fg-muted)
-//   headings #ffffff              -> #e6edf3, weight 600 (GitHub heading style)
-//   font 'Inter' (Google Fonts)   -> GitHub system stack
-//   radii 12px / blur glass       -> radii 6px, flat cards (GitHub cards)
-//
-// Old hero.jpg violet cosmos dropped; hero wash rebuilt in avatar blues over canvas.
+// Iteration 2 fixes vs iteration 1:
+//   ::selection inverted (turquoise bg + canvas text) - gray text no longer
+//   selects as gray-on-gray; anchors get scroll-margin under sticky header;
+//   hero aurora drift + avatar swoosh wash; gradient card borders; primary CTA;
+//   section kicker underline + alternating bands for flow; pulse on markers.
 
 $canvas: #0d1117;
 $surface: #161b22;
 $border: #30363d;
 $text: #e6edf3;
-$text-muted: #7d8590;
+$text-muted: #8b949e;
 $turquoise: #59ecfc;
 $sky: #5ad3fc;
 $blue: #1587f1;
 $blue-deep: #1c6bca;
+$lavender: #acc8ec;
 
 html {
   scroll-behavior: smooth;
@@ -42,16 +40,24 @@ body {
   color: $text;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
     Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
+// Fix: selection was turquoise-wash on gray text (unreadable). Invert instead.
 ::selection {
-  background: rgba(89, 236, 252, 0.25);
+  background: $turquoise;
+  color: $canvas;
+  text-shadow: none;
 }
 
 :focus-visible {
   outline: 2px solid $turquoise;
   outline-offset: 2px;
+}
+
+// Fix: sticky header ate anchor targets.
+[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 a {
@@ -60,8 +66,8 @@ a {
   transition: color 0.2s ease, text-shadow 0.2s ease;
 
   &:hover {
-    color: $blue;
-    text-shadow: 0 0 8px rgba(21, 135, 241, 0.6);
+    color: $sky;
+    text-shadow: 0 0 10px rgba(90, 211, 252, 0.55);
   }
 }
 
@@ -72,12 +78,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: 2rem;
+  font-size: 2.25rem;
   margin-bottom: 0.5em;
-  background: linear-gradient(90deg, #ffffff 0%, $turquoise 50%, $blue 100%);
+  background: linear-gradient(90deg, #ffffff 0%, $turquoise 45%, $blue 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(89, 236, 252, 0.25));
 }
 
 h2 {
@@ -109,10 +116,11 @@ hr {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(22, 27, 34, 0.9);
-  backdrop-filter: blur(8px);
+  background: rgba(13, 17, 23, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid $border;
-  box-shadow: 0 0 20px rgba(89, 236, 252, 0.08);
+  box-shadow: 0 0 24px rgba(89, 236, 252, 0.07);
 }
 
 .site-title {
@@ -128,8 +136,9 @@ hr {
 }
 
 .site-nav .page-link {
-  color: $text !important;
+  color: $text-muted !important;
   font-weight: 500;
+  transition: color 0.2s ease;
 
   &:hover {
     color: $turquoise !important;
@@ -138,30 +147,52 @@ hr {
 
 .landing {
   .wrapper {
-    max-width: 1000px;
+    max-width: 1040px;
   }
 }
 
 .section {
-  padding: 4rem 0;
+  padding: 5rem 0;
 
   &:first-of-type {
     padding-top: 0;
+  }
+
+  // Flow: alternating tonal bands so sections read as separate movements.
+  &:nth-of-type(even) {
+    background:
+      linear-gradient(180deg, rgba(22, 27, 34, 0) 0%, rgba(22, 27, 34, 0.55) 18%,
+        rgba(22, 27, 34, 0.55) 82%, rgba(22, 27, 34, 0) 100%);
   }
 }
 
 .section-title {
   text-align: center;
-  font-size: 1.75rem;
-  margin-bottom: 2rem;
+  font-size: 2rem;
+  margin-bottom: 2.5rem;
   border-bottom: none;
+
+  // Kicker underline: gradient stroke under each section title.
+  &::after {
+    content: '';
+    display: block;
+    width: 72px;
+    height: 3px;
+    margin: 0.8rem auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, $turquoise, $blue);
+    box-shadow: 0 0 14px rgba(89, 236, 252, 0.45);
+  }
 }
 
+// GitHub-style card with gradient border (border-box trick).
 .panel {
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 6px;
-  padding: 1.5rem;
+  background:
+    linear-gradient($surface, $surface) padding-box,
+    linear-gradient(135deg, rgba(89, 236, 252, 0.35), rgba(21, 135, 241, 0.35)) border-box;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 1.75rem;
   margin: 1.5rem 0;
   box-shadow: 0 8px 24px rgba(1, 4, 9, 0.4);
 }
@@ -173,14 +204,28 @@ hr {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 6rem 1rem 4rem;
+  padding: 6rem 1rem 5rem;
   margin: -2rem -1rem 0;
+  // Aurora wash in avatar blues + swoosh highlight from the avatar curve.
   background:
-    radial-gradient(1100px 560px at 72% 18%, rgba(21, 135, 241, 0.28), transparent 62%),
-    radial-gradient(900px 520px at 18% 82%, rgba(28, 107, 202, 0.24), transparent 62%),
-    linear-gradient(135deg, #0d1117 0%, #10203a 50%, #0d1117 100%);
+    radial-gradient(52% 46% at 76% 16%, rgba(89, 236, 252, 0.16), transparent 70%),
+    radial-gradient(56% 50% at 14% 84%, rgba(28, 107, 202, 0.28), transparent 72%),
+    radial-gradient(44% 40% at 88% 72%, rgba(21, 135, 241, 0.22), transparent 70%),
+    radial-gradient(120% 90% at 112% -12%, rgba(90, 211, 252, 0.14), transparent 55%),
+    linear-gradient(135deg, #0d1117 0%, #0e1626 48%, #0d1117 100%);
+  background-size: 150% 150%, 140% 140%, 150% 150%, 120% 120%, 100% 100%;
+  animation: aurora-drift 28s ease-in-out infinite alternate;
   border-bottom: 1px solid $border;
-  box-shadow: 0 0 60px rgba(89, 236, 252, 0.12);
+  box-shadow: 0 0 80px rgba(89, 236, 252, 0.1);
+}
+
+@keyframes aurora-drift {
+  from {
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0 0;
+  }
+  to {
+    background-position: 22% 28%, -18% 16%, 14% -18%, 8% 10%, 0 0;
+  }
 }
 
 .hero-content {
@@ -189,34 +234,52 @@ hr {
 }
 
 .hero-avatar {
-  width: 160px;
-  height: 160px;
+  width: 168px;
+  height: 168px;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid $turquoise;
-  box-shadow: 0 0 30px rgba(89, 236, 252, 0.4);
-  margin-bottom: 1.5rem;
+  box-shadow:
+    0 0 0 6px rgba(89, 236, 252, 0.12),
+    0 0 34px rgba(89, 236, 252, 0.45);
+  margin-bottom: 1.75rem;
+  animation: ring-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 6px rgba(89, 236, 252, 0.12),
+      0 0 34px rgba(89, 236, 252, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 9px rgba(89, 236, 252, 0.08),
+      0 0 48px rgba(89, 236, 252, 0.6);
+  }
 }
 
 .hero h1 {
-  font-size: 3rem;
-  margin-bottom: 0.3em;
-  text-shadow: 0 0 30px rgba(89, 236, 252, 0.4);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 0.35em;
+  letter-spacing: -0.03em;
 }
 
 .hero-subtitle {
-  font-size: 1.4rem;
+  font-size: 0.95rem;
   color: $turquoise;
-  font-weight: 500;
-  margin-bottom: 1.5em;
-  text-shadow: 0 0 15px rgba(89, 236, 252, 0.4);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 1.25em;
+  text-shadow: 0 0 16px rgba(89, 236, 252, 0.4);
 }
 
 .hero-tagline {
-  font-size: 1.15rem;
-  color: $text-muted;
-  max-width: 700px;
-  margin: 0 auto 2em;
+  font-size: 1.2rem;
+  color: $lavender;
+  max-width: 720px;
+  margin: 0 auto 2.25em;
 }
 
 .hero-facts {
@@ -224,16 +287,25 @@ hr {
   gap: 0.6rem;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 2em;
+  margin-bottom: 2.25em;
 
   span {
     display: inline-block;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid rgba(89, 236, 252, 0.35);
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(89, 236, 252, 0.4);
     border-radius: 999px;
-    color: $text-muted;
+    color: $text;
     font-size: 0.85rem;
-    background: rgba(89, 236, 252, 0.05);
+    font-weight: 500;
+    background: rgba(89, 236, 252, 0.07);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: $turquoise;
+      box-shadow: 0 0 16px rgba(89, 236, 252, 0.25);
+    }
   }
 }
 
@@ -245,19 +317,34 @@ hr {
 
   a {
     display: inline-block;
-    padding: 0.6rem 1.2rem;
-    border: 1px solid $turquoise;
-    border-radius: 6px;
+    padding: 0.65rem 1.4rem;
+    border: 1px solid rgba(89, 236, 252, 0.45);
+    border-radius: 8px;
     color: $turquoise;
     font-weight: 600;
-    background: rgba(89, 236, 252, 0.05);
+    background: rgba(89, 236, 252, 0.06);
     transition: all 0.2s ease;
 
     &:hover {
-      background: rgba(89, 236, 252, 0.15);
-      box-shadow: 0 0 20px rgba(89, 236, 252, 0.3);
+      background: rgba(89, 236, 252, 0.14);
+      box-shadow: 0 0 24px rgba(89, 236, 252, 0.3);
       color: #ffffff;
       text-shadow: none;
+      transform: translateY(-1px);
+    }
+  }
+
+  // Primary CTA: filled turquoise->blue gradient, dark text, max glow.
+  a:first-child {
+    border-color: transparent;
+    background: linear-gradient(135deg, $turquoise 0%, $blue 100%);
+    color: $canvas;
+    box-shadow: 0 4px 24px rgba(21, 135, 241, 0.4);
+
+    &:hover {
+      background: linear-gradient(135deg, $sky 0%, $blue 100%);
+      color: $canvas;
+      box-shadow: 0 6px 32px rgba(89, 236, 252, 0.5);
     }
   }
 }
@@ -275,17 +362,21 @@ hr {
 }
 
 .skill-card {
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 6px;
-  padding: 1rem;
+  background:
+    linear-gradient($surface, $surface) padding-box,
+    linear-gradient(135deg, rgba(89, 236, 252, 0.22), rgba(21, 135, 241, 0.22)) border-box;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 1.25rem;
   box-shadow: 0 8px 24px rgba(1, 4, 9, 0.4);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(89, 236, 252, 0.15);
-    border-color: rgba(89, 236, 252, 0.5);
+    transform: translateY(-4px);
+    background:
+      linear-gradient($surface, $surface) padding-box,
+      linear-gradient(135deg, rgba(89, 236, 252, 0.6), rgba(21, 135, 241, 0.6)) border-box;
+    box-shadow: 0 14px 36px rgba(89, 236, 252, 0.18);
   }
 
   h3 {
@@ -299,17 +390,21 @@ hr {
     margin-bottom: 0;
     color: $text-muted;
     font-size: 0.95rem;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 }
 
 .skill-card.flagship {
   grid-column: 1 / -1;
-  border-color: rgba(21, 135, 241, 0.6);
-  box-shadow: 0 8px 40px rgba(21, 135, 241, 0.2);
+  background:
+    linear-gradient($surface, $surface) padding-box,
+    linear-gradient(135deg, rgba(21, 135, 241, 0.55), rgba(28, 107, 202, 0.55)) border-box;
+  box-shadow: 0 8px 40px rgba(21, 135, 241, 0.22);
 
   &:hover {
-    border-color: $blue;
+    background:
+      linear-gradient($surface, $surface) padding-box,
+      linear-gradient(135deg, rgba(89, 236, 252, 0.5), rgba(21, 135, 241, 0.7)) border-box;
     box-shadow: 0 12px 48px rgba(21, 135, 241, 0.35);
   }
 }
@@ -326,7 +421,8 @@ hr {
     top: 0.5rem;
     bottom: 0.5rem;
     width: 2px;
-    background: linear-gradient(180deg, $turquoise, $blue);
+    background: linear-gradient(180deg, $turquoise, $blue 60%, $blue-deep);
+    box-shadow: 0 0 10px rgba(89, 236, 252, 0.35);
   }
 }
 
@@ -349,6 +445,16 @@ hr {
   background: $turquoise;
   border: 3px solid $canvas;
   box-shadow: 0 0 12px rgba(89, 236, 252, 0.6);
+  animation: marker-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes marker-pulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(89, 236, 252, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(89, 236, 252, 0.85);
+  }
 }
 
 .timeline-content {
@@ -378,18 +484,19 @@ hr {
 
   a {
     font-weight: 600;
-    padding: 0.5rem 1rem;
-    border: 1px solid $border;
-    border-radius: 6px;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgba(89, 236, 252, 0.35);
+    border-radius: 8px;
     background: rgba(89, 236, 252, 0.05);
     transition: all 0.2s ease;
 
     &:hover {
       background: rgba(89, 236, 252, 0.12);
       border-color: $turquoise;
-      box-shadow: 0 0 16px rgba(89, 236, 252, 0.25);
+      box-shadow: 0 0 18px rgba(89, 236, 252, 0.3);
       color: $turquoise;
       text-shadow: none;
+      transform: translateY(-1px);
     }
   }
 }
@@ -412,15 +519,26 @@ strong {
 }
 
 .site-footer {
+  position: relative;
   background: $canvas;
   border-top: 1px solid $border;
   color: $text-muted;
   padding: 2rem 0;
   margin-top: 4rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(89, 236, 252, 0.45), transparent);
+  }
 }
 
 .wrapper {
-  max-width: 1000px;
+  max-width: 1040px;
 }
 
 .page-content {
@@ -443,13 +561,20 @@ pre, code {
   color: $turquoise;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @media (max-width: 600px) {
   .hero h1 {
     font-size: 2.2rem;
   }
 
   .hero-subtitle {
-    font-size: 1.1rem;
+    font-size: 0.85rem;
   }
 
   .hero-avatar {
