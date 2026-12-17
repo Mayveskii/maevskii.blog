@@ -6,7 +6,9 @@ title: Home
 <section id="hero" class="hero">
   <div class="hero-content">
     <div class="hero-avatar-wrap">
-      <img class="hero-avatar" src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="Maevskii Artemii">
+      <a class="hero-avatar-link" href="https://github.com/Mayveskii" target="_blank" rel="noopener" aria-label="GitHub profile: Mayveskii">
+        <img class="hero-avatar" src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="Maevskii Artemii">
+      </a>
     </div>
     <h1>Maevskii Artemii</h1>
     <div class="hero-subtitle">DevOps / Senior SysAdmin</div>

@@ -284,6 +284,19 @@ hr {
   object-fit: cover;
   border: 3px solid rgba(89, 236, 252, 0.45);
   box-shadow: 0 0 24px rgba(89, 236, 252, 0.25);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+// Clickable photo/ring: whole avatar links to the GitHub profile.
+.hero-avatar-link {
+  display: block;
+  border-radius: 50%;
+}
+
+.hero-avatar-link:hover .hero-avatar,
+.hero-avatar-link:focus-visible .hero-avatar {
+  border-color: $turquoise;
+  box-shadow: 0 0 36px rgba(89, 236, 252, 0.45);
 }
 
 .hero h1 {
